@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatIn - Connect Instantly</title>
+<meta name="theme-color" content="#0a2540">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1380/1380370.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f4f7fb;color:#0a2540}
+header{background:#0a2540;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-size:24px;font-weight:800} .logo span{color:#00d2ff}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:#fff;text-decoration:none;font-weight:600;cursor:pointer}
+.btn{background:#00d2ff;color:#0a2540;border:none;padding:9px 16px;border-radius:20px;font-weight:700;cursor:pointer}
+.btn-outline{background:transparent;color:#fff;border:1px solid #fff}
+.hero{background:linear-gradient(135deg,#0a2540,#0077b6);color:#fff;padding:50px 20px;text-align:center}
+.hero h1{font-size:38px;line-height:1.2} .hero h1 span{color:#00d2ff}
+.hero p{margin:16px auto;max-width:600px;opacity:.9}
+.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.section{padding:30px 20px;max-width:1000px;margin:auto}
+.card{background:#fff;padding:20px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:650px){.grid{grid-template-columns:1fr} nav a.hide-m{display:none} .hero h1{font-size:30px}}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;justify-content:center;align-items:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:420px;padding:24px;border-radius:16px;position:relative}
+.close{position:absolute;right:14px;top:10px;font-size:22px;cursor:pointer}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.tab.active{background:#0a2540;color:#fff}
+.contact{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid #eee;cursor:pointer}
+.avatar{width:42px;height:42px;border-radius:50%;background:#00d2ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.chat-box{height:280px;overflow-y:auto;background:#f8fafc;padding:12px;border-radius:12px}
+.msg{max-width:75%;padding:9px 12px;border-radius:14px;margin:6px 0}
+.msg.me{background:#00d2ff;margin-left:auto} .msg.them{background:#fff}
+.hidden{display:none!important}
+.badge{background:#ff3b30;color:#fff;font-size:11px;padding:2px 7px;border-radius:10px}
+#installBtn{background:#ffcc00;color:#000}
+footer{background:#0a2540;color:#fff;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Chat<span>In</span></div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a class="hide-m" onclick="showPage('features')">Features</a>
+    <a class="hide-m" onclick="showPage('pricing')">Pricing</a>
+    <a class="hide-m" onclick="showPage('about')">About</a>
+    <a onclick="showPage('contacts')">Contacts</a>
+    <button class="btn" id="installBtn">📲 Install App</button>
+    <button class="btn btn-outline" onclick="openModal('loginModal')">Login</button>
+    <button class="btn" onclick="openModal('signupModal')">Sign Up</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div id="page-home">
+  <div class="hero">
+    <h1>Chat Smarter.<br><span>Connect Instantly.</span></h1>
+    <p>ChatIn brings messaging, voice, video and communities together in one fast, beautiful app. No clutter. Just conversation.</p>
+    <div class="hero-buttons">
+      <button class="btn" onclick="openModal('signupModal')">Start Chatting Free →</button>
+      <button class="btn btn-outline" onclick="showPage('features')">Explore Features</button>
+    </div>
+    <p style="margin-top:18px;font-size:13px">⭐ 4.9 • 100K+ Users • Free Forever Plan</p>
+  </div>
+  <div class="section">
+    <div class="grid">
+      <div class="card"><h3>💬 Instant Messaging</h3><p>Send texts, photos, voice notes and files in real-time. Super fast, even on slow networks.</p></div>
+      <div class="card"><h3>📹 Video & Voice Calls</h3><p>Crystal clear HD calls with friends, family and teams. One tap to call.</p></div>
+      <div class="card"><h3>👥 Groups & Communities</h3><p>Create groups for school, work, church or family. Up to 1000 members.</p></div>
+      <div class="card"><h3>🔒 Private & Secure</h3><p>Your chats stay yours. End-to-end privacy built in from day one.</p></div>
+    </div>
+    <div class="card"><h3>Try the Demo Chat 👇</h3><p>Tap Contacts, pick anyone, and send a message. It works right now.</p><button class="btn" onclick="showPage('contacts')">Open Contacts</button></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div id="page-features" class="hidden"><div class="section"><h2>Features</h2><br>
+<div class="card">⚡ <b>Fast:</b> Opens in under 1 second, works offline.</div>
+<div class="card">🌍 <b>Global:</b> Chat with anyone, anywhere.</div>
+<div class="card">🎨 <b>Beautiful:</b> Dark mode, themes, stickers.</div>
+<div class="card">📲 <b>Installable:</b> Install ChatIn like a real app from your browser.</div>
+</div></div>
+
+<!-- PRICING -->
+<div id="page-pricing" class="hidden"><div class="section"><h2>Pricing</h2><br><div class="grid">
+<div class="card"><h3>Free</h3><h2>Ksh 0</h2><p>Unlimited chats • Groups • Voice notes</p><button class="btn" onclick="openModal('signupModal')">Start Free</button></div>
+<div class="card" style="border:2px solid #00d2ff"><h3>Pro ⭐ Most Popular</h3><h2>Ksh 500 / mo</h2><p>HD calls • 1000-member groups • Priority support</p><button class="btn">Go Pro</button></div>
+</div></div></div>
+
+<!-- ABOUT -->
+<div id="page-about" class="hidden"><div class="section"><h2>About ChatIn</h2><br><div class="card"><p>ChatIn was built in Kenya, for the world. To make talking to the people you love simple, fast and joyful.</p><p><b>Mission:</b> Connect everyone, instantly.</p><p><b>Vision:</b> The simplest chat app on Earth.</p></div></div></div>
+
+<!-- CONTACTS + CHAT -->
+<div id="page-contacts" class="hidden"><div class="section">
+<h2>Contacts <span class="badge">5 Online</span></h2>
+<div class="tabs"><button class="tab active" onclick="filterContacts('all',this)">All</button><button class="tab" onclick="filterContacts('online',this)">Online</button><button class="tab" onclick="filterContacts('groups',this)">Groups</button></div>
+<div class="card" id="contactList"></div>
+<div class="card"><h3 id="chatTitle">Chat - Select a contact</h3><div class="chat-box" id="chatBox"><div class="msg them">Hi! Welcome to ChatIn 👋</div></div>
+<div style="display:flex;gap:8px"><input id="chatInput" placeholder="Type a message..."><button class="btn" onclick="sendMsg()">Send</button></div></div>
+</div></div>
+
+<footer>© 2026 ChatIn • Made with ❤️ in Kenya • <a href="#" style="color:#00d2ff" onclick="showPage('about')">About</a></footer>
+
+<!-- LOGIN -->
+<div class="modal" id="loginModal"><div class="modal-box"><span class="close" onclick="closeModal('loginModal')">×</span><h2>Welcome Back</h2><input id="loginEmail" placeholder="Email"><input id="loginPass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doLogin()">Login</button><p style="text-align:center;margin-top:10px;font-size:13px">No account? <a href="#" onclick="closeModal('loginModal');openModal('signupModal')">Sign Up</a></p></div></div>
+<!-- SIGNUP -->
+<div class="modal" id="signupModal"><div class="modal-box"><span class="close" onclick="closeModal('signupModal')">×</span><h2>Create Account</h2><input id="suName" placeholder="Full Name"><input id="suEmail" placeholder="Email"><input id="suPass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doSignup()">Create Account</button></div></div>
+
+<script>
+// --- MAKE INSTALLABLE (no separate manifest file needed) ---
+const manifest = {name:"ChatIn",short_name:"ChatIn",start_url:".",display:"standalone",background_color:"#0a2540",theme_color:"#0a2540",icons:[{src:"https://cdn-icons-png.flaticon.com/512/1380/1380370.png",sizes:"512x512",type:"image/png"},{src:"https://cdn-icons-png.flaticon.com/512/1380/1380370.png",sizes:"192x192",type:"image/png"}]};
+const mBlob = new Blob([JSON.stringify(manifest)],{type:'application/json'});
+const mURL = URL.createObjectURL(mBlob);
+const mLink = document.createElement('link'); mLink.rel='manifest'; mLink.href=mURL; document.head.appendChild(mLink);
+const swCode = `self.addEventListener('fetch', e => {});`;
+const swBlob = new Blob([swCode],{type:'text/javascript'});
+const swURL = URL.createObjectURL(swBlob);
+if('serviceWorker' in navigator){ navigator.serviceWorker.register(swURL).catch(()=>{}); }
+
+// --- INSTALL BUTTON ---
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='inline-block'; });
+document.getElementById('installBtn').onclick = async ()=>{
+  if(deferredPrompt){ deferredPrompt.prompt(); const r=await deferredPrompt.userChoice; if(r.outcome==='accepted') alert('ChatIn installed! 🎉'); deferredPrompt=null; }
+  else { alert('To install: Tap ⋮ > Share > Add to Home screen. If you don\'t see it, tap Run again and re-publish, then try again.'); }
+};
+
+// --- PAGES ---
+function showPage(p){ ['home','features','pricing','about','contacts'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden')); document.getElementById('page-'+p).classList.remove('hidden'); window.scrollTo(0,0); }
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function doLogin(){ alert('Welcome back to ChatIn! 👋'); closeModal('loginModal'); showPage('contacts'); }
+function doSignup(){ const n=document.getElementById('suName').value||'Friend'; alert('Welcome to ChatIn, '+n+'! 🎉'); closeModal('signupModal'); showPage('contacts'); }
+
+// --- CONTACTS & CHAT ---
+const contacts=[
+  {name:"Sarah Wanjiru",online:true,type:"all",msg:"Hey! How are you?"},
+  {name:"David Kamau",online:true,type:"all",msg
